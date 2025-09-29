@@ -1,0 +1,68 @@
+:root {
+    --font-color: #111827;
+    --primary-color: #4A90E2;
+    --accent-color: #2DCE89;
+    --font-size: 16px;
+    --background-color: #F9FAFB;
+    --card-color: #F9FAFB;
+}
+
+/* Reset & Box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fonts & Body */
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: var(--font-size);
+    background: var(--background-color);
+    color: var(--font-color);
+}
+
+/* Cards */
+.card {
+    background-color: var(--card-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Buttons */
+.btn, .start_button, .timer_button {
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn {
+    border-radius: 10px;
+    color: white;
+    background-color: var(--primary-color);
+}
+
+.btn:hover {
+    background-color: var(--accent-color);
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: var(--font-color);
+    margin-bottom: 10px;
+}
+
+/* Links */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Utility classes */
+.hidden {
+    display: none !important;
+}

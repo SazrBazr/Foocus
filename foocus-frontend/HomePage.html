@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow - Boost Your Study Productivity</title>
+    <link rel="stylesheet" href="homepage.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>FocusFlow</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#about">About</a>
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Log In</button>
+                    <button class="btn btn-primary">Sign Up Free</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1>Focus Better, <span>Study Smarter</span></h1>
+                    <p>Boost your productivity with AI-powered focus sessions, accountability features, and detailed insights to maximize your study efficiency.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">Start Focusing Now</button>
+                        <button class="btn btn-outline">Watch Demo</button>
+                    </div>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-value">50K+</div>
+                            <div class="stat-label">Active Students</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">2.5M+</div>
+                            <div class="stat-label">Focus Hours</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">96%</div>
+                            <div class="stat-label">Success Rate</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image fade-in">
+                    <div class="dashboard-preview" id="dashboard">
+                        <div class="dashboard-header">
+                            <h3>Focus Session</h3>
+                            <div class="session-info">
+                                <span class="badge" id="strict-mode-indicator">Strict Mode: OFF</span>
+                            </div>
+                        </div>
+                        <div class="timer-display">
+                            <h3 id="timer-display">02:00:00</h3>
+                            <p>Focus Time Remaining</p>
+                        </div>
+                        <div class="timer-controls">
+                            <button class="timer-btn" data-minutes="25">Pomodoro</button>
+                            <button class="timer-btn" data-minutes="5">Short Break</button>
+                            <button class="timer-btn" data-minutes="15">Long Break</button>
+                            <button class="timer-btn active" data-minutes="120">Custom</button>
+                        </div>
+                        <div class="timer-settings">
+                            <div class="setting-group">
+                                <label for="custom-time">Custom Time (minutes)</label>
+                                <div class="time-input">
+                                    <input type="number" id="custom-time" min="1" max="480" value="120">
+                                </div>
+                            </div>
+                            <div class="setting-group">
+                                <label for="strict-mode-toggle">Strict Mode</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="strict-mode-toggle">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-group" id="friends-selection" style="display: none;">
+                                <label>Selected Friends (1-2 required for Strict Mode)</label>
+                                <button class="btn btn-outline" id="select-friends-btn" style="width: 100%;">
+                                    <i class="fas fa-user-friends"></i> Select Friends
+                                </button>
+                                <div class="selected-friends" id="selected-friends-list">
+                                    <!-- Selected friends will appear here -->
+                                </div>
+                            </div>
+                            <div class="setting-group">
+                                <label>Block Distracting Sites</label>
+                                <button class="btn btn-outline" id="manage-sites-btn" style="width: 100%;">
+                                    <i class="fas fa-shield-alt"></i> Manage Blocked Sites
+                                </button>
+                            </div>
+                        </div>
+                        <div class="timer-actions">
+                            <button class="action-btn start-btn" id="main-timer-btn">
+                                <i class="fas fa-play"></i> Start Session
+                            </button>
+                        </div>
+                        <div class="session-stats">
+                            <p><i class="fas fa-fire"></i> Current Streak: 7 days</p>
+                            <p><i class="fas fa-clock"></i> Today: 2h 15m</p>
+                        </div>
+                        <div class="friends-online">
+                            <p>Friends Studying Now:</p>
+                            <div class="friend-avatar"><i class="fas fa-user"></i></div>
+                            <div class="friend-avatar"><i class="fas fa-user"></i></div>
+                            <div class="friend-avatar"><i class="fas fa-user"></i></div>
+                            <div class="friend-avatar">+3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Focus Mode (Hidden by default) -->
+    <div class="focus-mode" id="focus-mode">
+        <div class="focus-header" style="height: 10vh;">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>FocusFlow</span>
+            </div>
+            <div class="focus-timer">
+                <div class="focus-timer-display" id="focus-timer-display">02:00:00</div>
+            </div>
+            <button class="btn btn-danger" id="exit-focus-btn">
+                <i class="fas fa-times"></i> Exit Focus Mode
+            </button>
+        </div>
+        <div class="focus-content">
+            <div class="webview-container">
+                <div class="webview-header">
+                    <button class="btn btn-outline" id="back-btn" style="color: white; border-color: white;">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <button class="btn btn-outline" id="forward-btn" style="color: white; border-color: white; margin-left: 10px;">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <input type="text" class="webview-url" id="webview-url" placeholder="Search or enter website URL">
+                    <button class="btn btn-outline" id="go-btn" style="color: white; border-color: white;">
+                        <i class="fas fa-search"></i>
+                    </button>
+
+                    <!-- Music Controls -->
+                    <button class="btn btn-outline" id="play-music" style="color: white; border-color: white; margin-left: 10px;">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="btn btn-outline" id="pause-music" style="color: white; border-color: white;">
+                        <i class="fas fa-pause"></i>
+                    </button>
+
+                    <!-- Hidden player -->
+                    <div id="yt-player" style="width:0; height:0;"></div>
+                    <script src="https://www.youtube.com/iframe_api"></script>
+                </div>
+                <div id="viewerContainer" style="flex: 0 0 100vh;">
+                    <iframe id="webviewContent"
+                        sandbox="allow-same-origin allow-scripts allow-forms"
+                        style="width:100%; height:100%; border:none;">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Friends Selection Modal -->
+    <div class="modal" id="friends-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select Accountability Friends</h3>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <p>Choose 1-2 friends who will need to approve if you want to end your session early in Strict Mode.</p>
+            <div class="friends-list" id="friends-list">
+                <!-- Friends will be populated by JavaScript -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="cancel-friends">Cancel</button>
+                <button class="btn btn-primary" id="confirm-friends">Confirm Selection</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Site Blocking Modal -->
+    <div class="modal" id="sites-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Blocked Sites</h3>
+                <button class="close-modal" id="close-sites-modal">&times;</button>
+            </div>
+            <p>Add websites to block during focus sessions. These sites will be inaccessible in the web viewer.</p>
+            <div class="blocked-sites-list" id="blocked-sites-list">
+                <!-- Blocked sites will appear here -->
+            </div>
+            <div class="add-site-form">
+                <input type="text" class="add-site-input" id="add-site-input" placeholder="Enter website domain (e.g. facebook.com)">
+                <button class="btn btn-primary" id="add-site-btn">Add</button>
+            </div>
+            <div class="modal-actions" style="margin-top: 20px;">
+                <button class="btn btn-outline" id="cancel-sites">Cancel</button>
+                <button class="btn btn-primary" id="save-sites">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Approval Request Modal -->
+    <div class="modal" id="approval-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>End Session Request</h3>
+            </div>
+            <div class="approval-request">
+                <p>You're in Strict Mode. You need approval from your accountability friends to end this session early.</p>
+                <div class="approval-friends" id="approval-friends">
+                    <!-- Approval status for friends will appear here -->
+                </div>
+                <p id="approval-status">Waiting for responses...</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="cancel-approval">Cancel Request</button>
+                <button class="btn btn-primary" id="emergency-exit" style="display: none;">Emergency Exit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Powerful Features for Maximum Focus</h2>
+                <p>Everything you need to eliminate distractions and build consistent study habits</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Focus Sessions</h3>
+                    <p>Customizable timers with smart interruption tracking</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Pomodoro & custom timers</li>
+                        <li><i class="fas fa-check"></i> Automatic interruption detection</li>
+                        <li><i class="fas fa-check"></i> Break notifications</li>
+                        <li><i class="fas fa-check"></i> Session history</li>
+                    </ul>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Stats & Insights</h3>
+                    <p>AI-powered analytics to optimize your study patterns</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Study time tracking</li>
+                        <li><i class="fas fa-check"></i> Streaks & achievements</li>
+                        <li><i class="fas fa-check"></i> Optimal study time suggestions</li>
+                        <li><i class="fas fa-check"></i> Productivity reports</li>
+                    </ul>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Gamification & Social</h3>
+                    <p>Stay motivated with friends and achievements</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Badges & leaderboards</li>
+                        <li><i class="fas fa-check"></i> Friend accountability</li>
+                        <li><i class="fas fa-check"></i> Study together remotely</li>
+                        <li><i class="fas fa-check"></i> Global challenges</li>
+                    </ul>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Emergency & Accountability</h3>
+                    <p>Advanced features for when you need extra discipline</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Strict focus mode</li>
+                        <li><i class="fas fa-check"></i> Friend approval for early exits</li>
+                        <li><i class="fas fa-check"></i> Emergency delay timer</li>
+                        <li><i class="fas fa-check"></i> Full activity logging</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="container">
+            <div class="cta">
+                <h2>Ready to Transform Your Study Habits?</h2>
+                <p>Join thousands of students who have improved their focus and productivity with FocusFlow</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-light">Get Started Free</button>
+                    <button class="btn btn-outline" style="border-color: white; color: white;">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="logo">
+                        <i class="fas fa-brain"></i>
+                        <span>FocusFlow</span>
+                    </div>
+                    <p>Helping students worldwide achieve their academic goals through better focus and productivity.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Product</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Use Cases</a></li>
+                        <li><a href="#">Updates</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FocusFlow. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="homePage.js"></script>
+</body>
+</html>
